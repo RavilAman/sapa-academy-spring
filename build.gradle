@@ -27,6 +27,7 @@ repositories {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa' // dependency for spring data jpa
+    implementation 'org.springframework.boot:spring-boot-starter-amqp' // starter to work with rabbitmq in spring boot
     compileOnly 'org.projectlombok:lombok'
     runtimeOnly 'org.postgresql:postgresql' // and this also, to be able to connect to the postgres
     developmentOnly 'org.springframework.boot:spring-boot-devtools'

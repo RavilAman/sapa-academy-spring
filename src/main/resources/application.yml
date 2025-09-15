@@ -8,3 +8,23 @@ spring:
       ddl-auto: update
     show-sql: true
   application: name=sapa-academy-spring
+  rabbitmq:
+    host: 192.168.1.109 # хост, на котором вы запустили rabbit, например если на вашем компьютере, то там будет localhost
+    port: 5672 # порт, на котором запущен реббит, 5672 - дефолтный
+    username: 'guest' # логин от реббита
+    password: 'guest' # пароль от реббита
+    virtual-host: /
+    publisher-returns: true
+    publisher-confirm-type: correlated
+    template:
+      mandatory: true
+  logging:
+    level:
+      org.springframework.amqp: DEBUG
+      org.springframework.amqp.rabbit.core.RabbitTemplate: DEBUG
+
+
+rabbit.config:
+  queue.name: 'my_queue'
+  exchange.name: 'my_exchange'
+  routing.key.name: 'my_routing_key'
